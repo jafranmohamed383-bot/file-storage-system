@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Files</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+
+<h2>Uploaded Files</h2>
+<form method="GET" action="/files" class="mb-3">
+
+    <input
+        type="text"
+        name="search"
+        class="form-control"
+        placeholder="Search File">
+
+</form>
+
+<table class="table table-bordered table-striped">
+
+<thead class="table-dark">
+<tr>
+<th>ID</th>
+<th>File Name</th>
+<th>Upload Date</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for file in files %}
+
+<tr>
+<td>{{ file[0] }}</td>
+<td>{{ file[1] }}</td>
+<td>{{ file[2] }}</td>
+</tr>
+<td>
+    <a href="/download/{{ file[1] }}" class="btn btn-primary btn-sm">
+        Download
+    </a>
+
+    <a href="/delete/{{ file[0] }}" class="btn btn-danger btn-sm">
+        Delete
+    </a>
+</td>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+<a href="/upload" class="btn btn-success">
+Upload New File
+</a>
+
+</div>
+
+</body>
+</html>
